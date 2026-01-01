@@ -80,7 +80,7 @@ public class Simulation {
         System.out.println("Temperature (°C): " + pop.getTemperature());
         System.out.println("Nutrient Availability Index: " + pop.getNutrientAvailability());
         System.out.println();
-        System.out.println("COMMANDS:");
+        System.out.println("COMMANDS: you MUST pause the simulation before changing any parameters");
         System.out.println("maxGen [x]");
         System.out.println("repRate [x]");
         System.out.println("mutRate [x]");
