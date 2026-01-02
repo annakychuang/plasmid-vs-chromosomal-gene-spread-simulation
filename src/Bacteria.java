@@ -3,6 +3,8 @@ public class Bacteria {
     private double fitness; // INDIVIDUAL reproduction probability
     private String inheritanceType; // "plasmid" or "chromosomal"
     private int age;
+
+
     // MUTATION WILL BE A LOGIC/EFFECT not an attribute b/c
     // in the simulation the mutation will be a random change in the "bacteria's genome."
     // so, it will randomly (if the mutation hits THIS bacteria) switch from edited to unedited or vice versa
@@ -22,6 +24,19 @@ public class Bacteria {
         age++;
     }
 
+    public void updateFitness(double temperature, double optimalTemp, double nutrientPerBacterium) {
+        // Temperature effect: linear effect for being away from optimal
+        double tempEffect = 1.0 - 0.05 * Math.abs(temperature - optimalTemp);
+        tempEffect = Math.max(0, tempEffect);
+
+        // Nutrient effect
+        double nutrientEffect = nutrientPerBacterium; // 0 = starving, 1 = full
+
+
+        // Update fitness
+        this.fitness = fitness * tempEffect * nutrientEffect;
+    }
+
     // GETTERS
     public boolean getEdited() {
         return edited;
@@ -30,4 +45,6 @@ public class Bacteria {
     public double getFitness() {return fitness;}
 
     public int getAge() {return age;}
+
+    public String getInheritanceType() {return inheritanceType;}
 }
