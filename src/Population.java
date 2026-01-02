@@ -90,15 +90,14 @@ public class Population {
 
         for (Bacteria b : population) {
 
-            double effectiveDeathRate = deathRate * (1.0 + (1.0 - nutrientPerBacterium));
-            effectiveDeathRate *= 1.0 + 0.05 * Math.abs(temperature - optimalTemp);
+            double effectiveDeathRate = deathRate * (1.0 - nutrientPerBacterium);
+            effectiveDeathRate *= 1.0 + 0.05 * Math.abs(temperature - optimalTemp); // smaller temp effect
 
             // 1. Death
             if (Math.random() < effectiveDeathRate) {
                 continue;
             }
 
-            // 2. Survives
             nextPopulation.add(b);
 
             // 3. Reproduction

@@ -3,7 +3,7 @@ public class Bacteria {
     private double fitness; // INDIVIDUAL reproduction probability
     private String inheritanceType; // "plasmid" or "chromosomal"
     private int age;
-
+    private double baseFitness;
 
     // MUTATION WILL BE A LOGIC/EFFECT not an attribute b/c
     // in the simulation the mutation will be a random change in the "bacteria's genome."
@@ -12,6 +12,7 @@ public class Bacteria {
     public Bacteria(boolean edited, double fitness, String inheritanceType) {
         this.edited = edited;
         this.fitness = fitness;
+        this.baseFitness = fitness;
         this.inheritanceType = inheritanceType;
         this.age = 0;
     }
@@ -25,16 +26,23 @@ public class Bacteria {
     }
 
     public void updateFitness(double temperature, double optimalTemp, double nutrientPerBacterium) {
-        // Temperature effect: linear effect for being away from optimal
+        // Temperature effect: small penalty if away from optimal
         double tempEffect = 1.0 - 0.05 * Math.abs(temperature - optimalTemp);
-        tempEffect = Math.max(0, tempEffect);
+        tempEffect = Math.max(0.0, tempEffect); // cannot be negative
 
-        // Nutrient effect
-        double nutrientEffect = nutrientPerBacterium; // 0 = starving, 1 = full
+        // Nutrient effect: more nutrients → higher fitness
+        double nutrientEffect = nutrientPerBacterium; // 0 = starving, 1 = ideal
 
+        // Fitness is recalculated each generation based on baseFitness
+        this.fitness = baseFitness * tempEffect * nutrientEffect;
 
-        // Update fitness
-        this.fitness = fitness * tempEffect * nutrientEffect;
+        // Optional: slightly boost edited bacteria
+        if (edited) {
+            this.fitness *= 1.05; // 5% fitness boost for edited
+        }
+
+        // Clamp to [0,1] to avoid impossible probabilities
+        this.fitness = Math.min(1.0, Math.max(0.0, this.fitness));
     }
 
     // GETTERS

@@ -26,11 +26,11 @@ public class Simulation {
         //play(pop); // for visual simulation
 
 
-        // logging data (only prints results of the mean values of each asset after running the same scenario n# times) --> probably 100 times?
+        // logging data (only prints results of the mean values of each asset after running the same scenario n# times) --> probably 1000 times?
         playLogData(100, pop);
 
 
-//keep this
+        //keep this
         System.out.println("\n=========================================");
         System.out.println("SIMULATION ENDED!! ");
     }
@@ -72,7 +72,7 @@ public class Simulation {
             int fixationGen = runSimulationForLogData(pop, pop.getMaxGenerations());
             double finalPercent = pop.calcPercentageEdited();
 
-            //trakcing ending pop size
+            //tracking ending pop size
             endingPopSizes.add(pop.getPopulationSize());
             if (pop.getPopulationSize() == 0) {
                 extinctionCount++;
