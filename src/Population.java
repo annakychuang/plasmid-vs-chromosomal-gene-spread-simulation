@@ -19,6 +19,9 @@ public class Population {
     int numEdited;
     int currGen;
 
+    //constants:
+    static final double optimalTemp = 25.0;
+
     //selective pressure factors:
     double temperature; // in celsius
     double nutrientAvailability; // scale of 0.0-1.0 (0 = no nutrients, 1=full)
@@ -31,6 +34,25 @@ public class Population {
 
     //list that holds the entire population:
     List<Bacteria> population;
+
+    //when setting a population to be another population;
+    public Population(Population pop) {
+        this.populationSize = pop.getPopulationSize();
+        this.maxGenerations = pop.getMaxGenerations();
+        this.mutationRate = pop.getMutationRate();
+        this.reproductionProbability = pop.getReproductionProbability();
+        this.inheritanceType = pop.getInheritanceType();
+        this.initialEdited = pop.getInitialEdited();
+        this.currGen = 1;
+        this.deathRate = pop.getDeathRate();
+        this.temperature = pop.getTemperature();
+        this.nutrientAvailability = pop.getNutrientAvailability();
+        this.totalNutrients = 1000.0;
+        nutrientPerBacterium = Math.min(1.0, (totalNutrients / (populationSize * nutrientConsumptionPerBacterium)) * nutrientAvailability);
+
+        // Initialize population list here
+        population = new ArrayList<Bacteria>();
+    }
 
     public Population(String inheritanceType, int populationSize, int maxGenerations, double mutationRate, double reproductionProbability,
                       int initialEdited, double temperature, double nutrientAvailability, double deathRate) {
@@ -98,19 +120,11 @@ public class Population {
                         childFitness *= 1.1;
                     }
 
-                    Bacteria child = new Bacteria(
-                            childEdited,
-                            childFitness,
-                            b.getInheritanceType()
-                    );
+                    Bacteria child = new Bacteria(childEdited, childFitness, b.getInheritanceType());
                     nextPopulation.add(child);
                 } else if (b.getInheritanceType().equals("chromosomal")){
-                    double childFitness = b.getFitness() * 0.90; // slower spread
-                    Bacteria child = new Bacteria(
-                            b.getEdited(), // always inherits
-                            childFitness,
-                            b.getInheritanceType()
-                    );
+                    double childFitness = b.getFitness() * 0.90; // slower spread (lower fitness)
+                    Bacteria child = new Bacteria(b.getEdited(), childFitness, b.getInheritanceType()); // chromosomal edit always inherits
                     nextPopulation.add(child);
                 }
             }
@@ -120,6 +134,7 @@ public class Population {
         population = nextPopulation;
         populationSize = population.size(); // IMPORTANT
     }
+
 
 
     public void updateEditedCount() {
@@ -135,6 +150,12 @@ public class Population {
         applyMutation();
         reproduceAndDie();
         updateEditedCount();
+
+        //updating all bacterium fitness
+        for (Bacteria b : population) {
+            b.updateFitness(temperature, optimalTemp, nutrientPerBacterium);
+        }
+
         currGen++;
     }
 
@@ -175,6 +196,7 @@ public class Population {
         population.add(bacteria);
     }
 
+
     // GETTERS:
     public int getPopulationSize() { return populationSize; }
     public void setPopulationSize(int populationSize) { this.populationSize = populationSize; }
@@ -211,5 +233,12 @@ public class Population {
     public double calcPercentageEdited() {
         return (double) numEdited / populationSize * 100;
     }
+
+    public void setInitialEdited(int num) {
+        initialEdited = num;
+    }
+
+    public double getDeathRate() {return deathRate;}
+
 
 }
