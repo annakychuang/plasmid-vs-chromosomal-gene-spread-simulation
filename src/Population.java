@@ -90,14 +90,15 @@ public class Population {
 
         for (Bacteria b : population) {
 
-            double effectiveDeathRate = deathRate * (1.0 - nutrientPerBacterium);
-            effectiveDeathRate *= 1.0 + 0.05 * Math.abs(temperature - optimalTemp); // smaller temp effect
+            double effectiveDeathRate = deathRate * (1.0 + (1.0 - nutrientPerBacterium));
+            effectiveDeathRate *= 1.0 + 0.05 * Math.abs(temperature - optimalTemp);
 
             // 1. Death
             if (Math.random() < effectiveDeathRate) {
                 continue;
             }
 
+            // 2. Survives
             nextPopulation.add(b);
 
             // 3. Reproduction
@@ -122,8 +123,8 @@ public class Population {
                     Bacteria child = new Bacteria(childEdited, childFitness, b.getInheritanceType());
                     nextPopulation.add(child);
                 } else if (b.getInheritanceType().equals("chromosomal")){
-                    double childFitness = b.getFitness() * 0.90; // slower spread (lower fitness)
-                    Bacteria child = new Bacteria(b.getEdited(), childFitness, b.getInheritanceType()); // chromosomal edit always inherits
+                    double childFitness = b.getFitness() * 0.90; // slower spread
+                    Bacteria child = new Bacteria(b.getEdited(), childFitness, b.getInheritanceType());
                     nextPopulation.add(child);
                 }
             }
@@ -133,6 +134,65 @@ public class Population {
         population = nextPopulation;
         populationSize = population.size(); // IMPORTANT
     }
+
+//    public void reproduceAndDie() {
+//        List<Bacteria> nextPopulation = new ArrayList<>();
+//
+//        if (!population.isEmpty()) {
+//            nutrientPerBacterium = Math.min(1.0, totalNutrients / (population.size() * nutrientConsumptionPerBacterium));
+//        } else {
+//            nutrientPerBacterium = 1.0;
+//        }
+//
+//        double optimalTemp = 25.0; // best temperature for bacteria to thrive
+//        double tempImpact = 1.0 - 0.05 * Math.abs(temperature - optimalTemp);
+//        tempImpact = Math.max(0, tempImpact);
+//
+//        for (Bacteria b : population) {
+//
+//            double effectiveDeathRate = deathRate * (1.0 - nutrientPerBacterium);
+//            effectiveDeathRate *= 1.0 + 0.05 * Math.abs(temperature - optimalTemp); // smaller temp effect
+//
+//            // 1. Death
+//            if (Math.random() < effectiveDeathRate) {
+//                continue;
+//            }
+//
+//            nextPopulation.add(b);
+//
+//            // 3. Reproduction
+//            boolean environmentAllows = Math.random() < (reproductionProbability * tempImpact);
+//
+//            boolean individualAllows = Math.random() < b.getFitness();
+//
+//            boolean nutrientsAllow = Math.random() < nutrientPerBacterium;
+//
+//
+//            if (environmentAllows && individualAllows && nutrientsAllow) {
+//                if (b.getInheritanceType().equals("plasmid")) {
+//                    // 70% chance the plasmid is inherited
+//                    boolean childEdited = b.getEdited() && (Math.random() < 0.7);
+//
+//                    // Slightly boost fitness for plasmid carriers
+//                    double childFitness = b.getFitness();
+//                    if (childEdited) {
+//                        childFitness *= 1.1;
+//                    }
+//
+//                    Bacteria child = new Bacteria(childEdited, childFitness, b.getInheritanceType());
+//                    nextPopulation.add(child);
+//                } else if (b.getInheritanceType().equals("chromosomal")){
+//                    double childFitness = b.getFitness() * 0.90; // slower spread (lower fitness)
+//                    Bacteria child = new Bacteria(b.getEdited(), childFitness, b.getInheritanceType()); // chromosomal edit always inherits
+//                    nextPopulation.add(child);
+//                }
+//            }
+//        }
+//
+//
+//        population = nextPopulation;
+//        populationSize = population.size(); // IMPORTANT
+//    }
 
 
 

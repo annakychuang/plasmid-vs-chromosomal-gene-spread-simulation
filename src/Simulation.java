@@ -14,7 +14,7 @@ public class Simulation {
                 inheritanceType,
                 1000,
                 50,
-                0.01,
+                0.005,
                 1.0,
                 50,
                 25, 1.0, 0.2);
