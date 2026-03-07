@@ -84,8 +84,8 @@ public class Population {
             nutrientPerBacterium = 1.0;
         }
 
-        double optimalTemp = 25.0; // best temperature for bacteria to thrive
-        double tempImpact = 1.0 - 0.05 * Math.abs(temperature - optimalTemp);
+        double optimalTemp = 37.0; // best temperature for bacteria to thrive in degrees celsius
+        double tempImpact = Math.exp(-0.01 * Math.pow(temperature - optimalTemp, 2));
         tempImpact = Math.max(0, tempImpact);
 
         for (Bacteria b : population) {

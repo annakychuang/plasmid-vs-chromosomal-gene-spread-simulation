@@ -27,7 +27,7 @@ public class Bacteria {
 
     public void updateFitness(double temperature, double optimalTemp, double nutrientPerBacterium) {
         // Temperature effect: small penalty if away from optimal
-        double tempEffect = 1.0 - 0.05 * Math.abs(temperature - optimalTemp);
+        double tempEffect = Math.exp(-0.01 * Math.pow(temperature - optimalTemp, 2));
         tempEffect = Math.max(0.0, tempEffect); // cannot be negative
 
         // Nutrient effect: more nutrients → higher fitness
