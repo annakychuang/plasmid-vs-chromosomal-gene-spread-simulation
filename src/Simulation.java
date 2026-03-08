@@ -36,6 +36,7 @@ public class Simulation {
     }
 
     public static void playLogData(int runs, Population templatePop) {
+
         Scanner in = new Scanner(System.in);
         while (true) {
             printMetricsAndParameters(templatePop);
@@ -81,7 +82,7 @@ public class Simulation {
             finalPercents.add(finalPercent);
 
             // fixation check (when numEdited is approx 100% of pop)
-            if (finalPercent >= 99.0) {
+            if (finalPercent >= 90.0) {
                 fixationCount++;
                 fixationTimes.add(fixationGen);
             }
@@ -196,7 +197,7 @@ public class Simulation {
     public static int runSimulationForLogData(Population pop, int generations) {
         for (int i = pop.getCurrGen(); i <= generations; i++) {
             pop.nextGeneration();
-            if (pop.calcPercentageEdited() >= 99.0) {
+            if (pop.calcPercentageEdited() >= 90.0) {
                 return i; // fixation reached and returns the value
             }
         }

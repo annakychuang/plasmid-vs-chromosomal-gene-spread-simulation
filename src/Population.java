@@ -18,6 +18,7 @@ public class Population {
     int initialEdited; // cannot be changed later
     int numEdited;
     int currGen;
+    int maxAge;
 
     //constants:
     static final double optimalTemp = 25.0;
@@ -49,6 +50,7 @@ public class Population {
         this.nutrientAvailability = pop.getNutrientAvailability();
         this.totalNutrients = 1000.0;
         nutrientPerBacterium = Math.min(1.0, (totalNutrients / (populationSize * nutrientConsumptionPerBacterium)) * nutrientAvailability);
+        this.maxAge = 10;
 
         // Initialize population list here
         population = new ArrayList<Bacteria>();
@@ -68,6 +70,7 @@ public class Population {
         this.temperature = temperature;
         this.nutrientAvailability = nutrientAvailability;
         this.totalNutrients = 1000.0;
+        this.maxAge = 10;
 
         nutrientPerBacterium = Math.min(1.0, (totalNutrients / (populationSize * nutrientConsumptionPerBacterium)) * nutrientAvailability);
 
@@ -77,6 +80,11 @@ public class Population {
 
     public void reproduceAndDie() {
         List<Bacteria> nextPopulation = new ArrayList<>();
+
+        int carryingCapacity = 1500;
+
+        double densityFactor = 1.0 - ((double) population.size() / carryingCapacity);
+        densityFactor = Math.max(0.0, densityFactor);
 
         if (!population.isEmpty()) {
             nutrientPerBacterium = Math.min(1.0, totalNutrients / (population.size() * nutrientConsumptionPerBacterium));
@@ -92,9 +100,10 @@ public class Population {
 
             double effectiveDeathRate = deathRate * (1.0 + (1.0 - nutrientPerBacterium));
             effectiveDeathRate *= 1.0 + 0.05 * Math.abs(temperature - optimalTemp);
+            double fitnessBasedDeath = deathRate * (1.0 - b.getFitness()); // higher fitness makes death harder
 
             // 1. Death
-            if (Math.random() < effectiveDeathRate) {
+            if (Math.random() < fitnessBasedDeath || b.getAge() == maxAge) {
                 continue;
             }
 
@@ -108,22 +117,29 @@ public class Population {
 
             boolean nutrientsAllow = Math.random() < nutrientPerBacterium;
 
+            double combinedReproductionChance =
+                    reproductionProbability *
+                            tempImpact *
+                            b.getFitness() *
+                            nutrientPerBacterium *
+                            densityFactor;
 
-            if (environmentAllows && individualAllows && nutrientsAllow) {
+
+            if (Math.random() < combinedReproductionChance) { // environmentAllows || individualAllows || nutrientsAllow or Math.random() < combinedReproductionChance
                 if (b.getInheritanceType().equals("plasmid")) {
-                    // 70% chance the plasmid is inherited
-                    boolean childEdited = b.getEdited() && (Math.random() < 0.7);
+                    // 90% chance the plasmid is inherited
+                    boolean childEdited = b.getEdited() && (Math.random() < 0.90);
 
                     // Slightly boost fitness for plasmid carriers
                     double childFitness = b.getFitness();
                     if (childEdited) {
-                        childFitness *= 1.05;
+                        childFitness *= 2;
                     }
 
                     Bacteria child = new Bacteria(childEdited, childFitness, b.getInheritanceType());
                     nextPopulation.add(child);
                 } else if (b.getInheritanceType().equals("chromosomal")){
-                    double childFitness = b.getFitness() * 0.90; // slower spread
+                    double childFitness = b.getFitness() * 0.95; // slower spread
                     Bacteria child = new Bacteria(b.getEdited(), childFitness, b.getInheritanceType());
                     nextPopulation.add(child);
                 }
@@ -213,6 +229,7 @@ public class Population {
         //updating all bacterium fitness
         for (Bacteria b : population) {
             b.updateFitness(temperature, optimalTemp, nutrientPerBacterium);
+            b.incrementAge();
         }
 
         currGen++;
