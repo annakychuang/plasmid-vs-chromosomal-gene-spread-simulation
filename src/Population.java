@@ -84,7 +84,7 @@ public class Population {
             nutrientPerBacterium = 1.0;
         }
 
-        double optimalTemp = 37.0; // best temperature for bacteria to thrive in degrees celsius
+        double optimalTemp = 25.0; // best temperature for bacteria to thrive in degrees celsius
         double tempImpact = Math.exp(-0.01 * Math.pow(temperature - optimalTemp, 2));
         tempImpact = Math.max(0, tempImpact);
 
@@ -117,7 +117,7 @@ public class Population {
                     // Slightly boost fitness for plasmid carriers
                     double childFitness = b.getFitness();
                     if (childEdited) {
-                        childFitness *= 1.1;
+                        childFitness *= 1.05;
                     }
 
                     Bacteria child = new Bacteria(childEdited, childFitness, b.getInheritanceType());
