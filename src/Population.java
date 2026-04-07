@@ -129,7 +129,6 @@ public class Population {
                 if (b.getInheritanceType().equals("plasmid")) {
                     // 90% chance the plasmid is inherited
                     boolean childEdited = b.getEdited() && (Math.random() < 0.90);
-
                     // Slightly boost fitness for plasmid carriers
                     double childFitness = b.getFitness();
                     if (childEdited) {
@@ -307,7 +306,11 @@ public class Population {
     public void setPopulation(List<Bacteria> population) { this.population = population; }
 
     public double calcPercentageEdited() {
+        if (populationSize == 0) {
+            return 0;
+        }
         return (double) numEdited / populationSize * 100;
+
     }
 
     public void setInitialEdited(int num) {
@@ -318,3 +321,4 @@ public class Population {
 
 
 }
+
