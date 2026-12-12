@@ -136,23 +136,6 @@ Potential applications of this research include informing the development of eng
 
 **Importantly, this project is entirely computational.** It does not involve biological materials, laboratory experiments, or the actual genetic modification of organisms. Its findings represent outcomes within a simplified mathematical model rather than experimentally validated predictions of real-world bacterial behavior.
 
-## Repository Structure
-
-The repository contains the simulation source code, experimental configurations, and data analysis materials.
-
-```text
-├── src/                  # Simulation source code
-├── results/              # Experimental results and output data
-├── graphs/               # Data visualizations
-└── README.md             # Project documentation
-```
-
-*Note: The repository structure above is illustrative and should be updated to reflect the actual organization of the project files.*
-
-## Acknowledgements
-
-This project was developed for the Synopsis Science Fair. Special thanks to Mr. Stavis and Cupertino High School for their guidance, support, and resources throughout the research process.
-
 ## Authors
 
 **Anna Chuang
